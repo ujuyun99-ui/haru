@@ -142,15 +142,28 @@ h2{margin:0;font-size:16px}
 #toast[hidden]{display:none}
 #toast button{white-space:nowrap;flex:none;border:0;background:transparent;color:var(--bg);font-weight:700;min-height:40px;padding:0 12px;border-radius:8px;text-decoration:underline}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-.backup{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:44px;padding:0 12px;font-size:14px;display:flex;align-items:center;gap:8px;color:var(--sub)}
-dialog{border:0;border-radius:16px;padding:22px;background:var(--panel);color:var(--ink);width:min(420px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(0,0,0,.35)}
-dialog h2{font-size:20px;margin:0 0 6px}
-dialog p{margin:0 0 16px;color:var(--sub);font-size:14px}
-.dlg-btns{display:flex;flex-direction:column;gap:8px}
-.dlg-btns button,.dlg-btns label{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.dlg-btns .close{background:transparent;font-weight:500}
-#dlg-msg{min-height:20px;font-size:13px;color:var(--acc-text);margin-top:10px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.hero img{width:84px;height:84px;border-radius:20px;flex:none}
+.hero .txt{flex:1 1 240px;display:flex;flex-direction:column;gap:6px}
+.hero .txt p{margin:0;color:var(--sub);font-size:15px}
+.big{min-height:52px;padding:0 24px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-size:17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.big[disabled]{opacity:.5;cursor:default}
+.ghost{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);cursor:pointer}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.box h2{font-size:18px}
+.box p{margin:0;color:var(--sub);font-size:15px}
+.box ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.warn{background:var(--hi-bg);color:var(--hi-fg);border-radius:12px;padding:14px 16px;font-size:15px;display:flex;flex-direction:column;gap:10px}
+.okmsg{background:var(--acc-soft);color:var(--acc-text);border-radius:12px;padding:14px 16px;font-size:15px;font-weight:500}
+.chk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.chk-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.chk-list li:first-child{border-top:0}
+.st{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.st.ok{background:var(--acc);color:var(--acc-ink)}.st.no{background:var(--we);color:#fff}.st.wait{background:var(--line);color:var(--sub)}
+.chk-list small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+#io-msg{font-size:14px;color:var(--acc-text);min-height:20px}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .mc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .mc.now{border:2px solid var(--acc)}
@@ -171,8 +184,7 @@ dialog p{margin:0 0 16px;color:var(--sub);font-size:14px}
 .app{flex-direction:column}
 aside{flex:none;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px;gap:12px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
 aside .legend,aside .side-h,aside .stats,aside .sync{display:none}
-.backup span{display:none}
-.backup{padding:0 10px}
+@media(max-width:480px){.logo{font-size:0;gap:0}nav a{padding:0 8px;font-size:14px}}
 nav{flex-direction:row}
 nav a{padding:0 10px}
 nav a svg{display:none}
@@ -190,6 +202,7 @@ nav a svg{display:none}
 <a href="#week" data-v="week"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M8 5v15M13 5v15M18 5v15"/></svg>주간</a>
 <a href="#month" data-v="month"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M9 10v11M15 10v11M3 15.5h18"/></svg>월간</a>
 <a href="#year" data-v="year"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>연간</a>
+<a href="#install" data-v="install"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>다운로드</a>
 </nav>
 <div class="side-h">우선순위</div>
 <div class="legend" style="margin-top:-14px">
@@ -198,24 +211,12 @@ nav a svg{display:none}
 <div><span class="dot d-low"></span>낮음 — 여유 있을 때</div>
 </div>
 <div class="stats" id="stats"></div>
-<button type="button" class="backup" id="open-backup" aria-label="백업과 복원"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 · 복원</span></button>
 <div class="sync" id="sync">이 기기에 저장됨</div>
 </aside>
 <main>
 <div id="view"></div>
 </main>
 </div>
-<dialog id="dlg" aria-labelledby="dlg-t">
-<h2 id="dlg-t">백업과 복원</h2>
-<p>할 일은 이 기기에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 백업 파일을 저장해 두세요.</p>
-<div class="dlg-btns">
-<button type="button" id="do-export">백업 파일 저장하기</button>
-<label for="do-import">백업 파일 불러오기</label>
-<input type="file" id="do-import" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0">
-<button type="button" class="close" id="dlg-close">닫기</button>
-</div>
-<div id="dlg-msg" role="status"></div>
-</dialog>
 <div id="toast" role="status" hidden><span id="toast-msg"></span><button type="button" id="undo">되돌리기</button></div>
 
 <script>
@@ -243,6 +244,9 @@ const ICON = {
   del: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'
 };
 
+const ICON_DL = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+const ICON_UP = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 21h14"/></svg>';
+
 let tasks = [];
 let ui = { view: 'day', cur: todayKey(), sel: todayKey(), prio: 'high', filter: 'all', editing: null };
 let lastDeleted = null, toastTimer = null;
@@ -268,7 +272,7 @@ function delTask(id) {
   lastDeleted = t;
   mutate(() => { tasks = tasks.filter((x) => x.id !== id); }, [id]);
   $('#toast-msg').textContent = '“' + (t.title.length > 18 ? t.title.slice(0, 18) + '…' : t.title) + '” 삭제됨';
-  $('#toast').hidden = false;
+  $('#undo').hidden = false; $('#toast').hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { $('#toast').hidden = true; }, 6000);
 }
@@ -433,6 +437,133 @@ function yearView() {
     '<div class="months">' + months + '</div></div>';
 }
 
+const ua = navigator.userAgent;
+const env = {
+  ios: /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+  android: /Android/.test(ua),
+  inapp: /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua),
+  samsung: /SamsungBrowser/.test(ua),
+  standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+};
+let installEvt = null, installed = env.standalone, diag = null, diagRunning = false;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (ui.view === 'install') render(); });
+addEventListener('appinstalled', () => { installed = true; installEvt = null; if (ui.view === 'install') render(); });
+
+async function runDiag() {
+  if (diagRunning) return;
+  diagRunning = true;
+  const d = { https: location.protocol === 'https:' || location.hostname === 'localhost' };
+  try {
+    const res = await fetch('manifest.webmanifest', { credentials: 'include', cache: 'no-store' });
+    d.manStatus = res.status;
+    const ct = res.headers.get('content-type') || '';
+    if (res.ok) { const j = JSON.parse(await res.text()); d.manifest = !!(j.name && j.start_url && j.display); d.manType = ct; }
+    else d.manifest = false;
+  } catch (e) { d.manifest = false; d.manErr = true; }
+  try {
+    const rs = await Promise.all(['icons/icon-192.png', 'icons/icon-512.png'].map((u) => fetch(u, { cache: 'no-store' }).then((x) => x.ok && /image/.test(x.headers.get('content-type') || ''))));
+    d.icons = rs.every(Boolean);
+  } catch (e) { d.icons = false; }
+  try {
+    const reg = 'serviceWorker' in navigator ? await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 4000))]) : null;
+    d.sw = !!(reg && reg.active);
+  } catch (e) { d.sw = false; }
+  diag = d; diagRunning = false;
+  if (ui.view === 'install') render();
+}
+
+function installView() {
+  if (!diag) runDiag();
+  const d = diag || {};
+  const st = (v) => v === undefined ? '<span class="st wait" aria-label="확인 중">…</span>' : v ? '<span class="st ok" aria-label="통과">✓</span>' : '<span class="st no" aria-label="문제">!</span>';
+  const browser = env.inapp ? '앱 안의 브라우저 (설치 불가)' : env.ios ? 'iPhone · iPad' : env.samsung ? '삼성 인터넷' : /Chrome\//.test(ua) ? 'Chrome' : '기타 브라우저';
+  const intent = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+  let main;
+  if (installed) {
+    main = '<div class="okmsg">이미 앱으로 설치되어 있어요. 홈 화면이나 앱 서랍의 하루정리 아이콘으로 열면 돼요.</div>';
+  } else if (env.inapp) {
+    main = '<div class="warn"><b>카카오톡·네이버 같은 앱 안에서 열려 있어서 설치할 수 없어요.</b><span>Chrome으로 다시 열어 주세요.</span><div class="btns">' +
+      (env.android ? '<a class="big" href="' + esc(intent) + '">Chrome으로 열기</a>' : '') +
+      '<button type="button" class="ghost" data-act="copyurl">주소 복사</button></div></div>';
+  } else if (installEvt) {
+    main = '<button type="button" class="big" data-act="install">' + ICON_DL + '앱 설치하기</button>';
+  } else if (env.ios) {
+    main = '<div class="box" style="padding:16px"><h2>iPhone·iPad에 설치하기</h2><ol><li><b>Safari</b>로 이 페이지를 열어 주세요.</li><li>아래쪽 <b>공유</b> 버튼(네모에 위쪽 화살표)을 눌러요.</li><li><b>홈 화면에 추가</b> → <b>추가</b>를 눌러요.</li></ol></div>';
+  } else if (env.samsung) {
+    main = '<div class="box" style="padding:16px"><h2>삼성 인터넷에서 설치하기</h2><ol><li>아래쪽 <b>≡ 메뉴</b>를 눌러요.</li><li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 눌러요.</li></ol><p>Chrome에서 열면 설치 버튼이 바로 나와요.</p></div>';
+  } else {
+    main = '<button type="button" class="big" disabled>' + ICON_DL + '앱 설치하기</button>' +
+      '<div class="box" style="padding:16px"><h2>설치 버튼이 눌리지 않을 때</h2><ol><li>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 열어요.</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</li><li>둘 다 없으면 아래 <b>설치 준비 상태</b>에서 빨간 항목을 확인해 주세요.</li></ol></div>';
+  }
+  const manHint = d.manifest === false ? (d.manStatus === 401 || d.manStatus === 403 ? '로그인 보호 때문에 못 읽었어요. Vercel → Settings → Deployment Protection에서 Vercel Authentication을 끄거나, Domains의 짧은 주소로 열어 주세요.' : d.manErr ? '파일을 받지 못했어요. 인터넷 연결을 확인해 주세요.' : '파일을 찾지 못했어요(' + (d.manStatus || '오류') + '). 저장소 맨 위에 manifest.webmanifest가 있는지 확인해 주세요.') : '앱 이름과 아이콘 정보';
+  const checks = [
+    [d.https, '보안 주소(https)', d.https === false ? 'https:// 로 시작하는 주소에서만 설치할 수 있어요.' : location.host],
+    [d.manifest, '앱 정보 파일', manHint],
+    [d.icons, '앱 아이콘', d.icons === false ? 'icons 폴더의 아이콘 파일을 읽지 못했어요.' : '192px, 512px'],
+    [d.sw, '오프라인 실행 준비', d.sw === false ? '처음 열었다면 페이지를 한 번 새로고침해 주세요.' : '인터넷 없이도 열려요'],
+    [env.inapp ? false : true, '브라우저', browser],
+    [installed || installEvt ? true : (diag ? (env.ios || env.samsung ? true : false) : undefined), '설치 가능 여부', installed ? '설치됨' : installEvt ? '지금 설치할 수 있어요' : env.ios ? 'iPhone은 공유 → 홈 화면에 추가로 설치해요' : env.samsung ? '메뉴 → 현재 페이지 추가로 설치해요' : '브라우저가 아직 설치를 허락하지 않았어요. 위 항목이 모두 ✓인데도 그렇다면 잠시 둘러본 뒤 새로고침해 주세요.']
+  ];
+  const n = tasks.length, dated = tasks.filter((t) => t.date.length > 4).length;
+  return '<div class="wrap narrow">' +
+    '<header class="top"><div><div class="kick">앱 설치와 내 할 일 파일</div><h1>다운로드</h1></div></header>' +
+    '<section class="hero" aria-label="앱 설치"><img src="icons/icon-192.png" alt=""><div class="txt"><h2 style="font-size:22px">하루정리 앱</h2><p>홈 화면에 설치하면 앱처럼 전체 화면으로 열리고, 인터넷이 없어도 쓸 수 있어요.</p></div>' +
+    '<div style="flex:1 1 100%;display:flex;flex-direction:column;gap:12px">' + main + '<div id="install-msg" role="status" class="note"></div></div></section>' +
+    '<section class="box" aria-label="설치 준비 상태"><div class="gh" style="margin:0;justify-content:space-between"><h2>설치 준비 상태</h2><button type="button" class="ghost" data-act="recheck">다시 확인</button></div>' +
+    '<ul class="chk-list">' + checks.map(([v, t, h]) => '<li>' + st(v) + '<div><b>' + t + '</b><small>' + esc(h) + '</small></div></li>').join('') + '</ul></section>' +
+    '<div class="cols2">' +
+    '<section class="box" aria-label="내 할 일 내려받기"><h2>내 할 일 내려받기</h2><p>지금 저장된 할 일 ' + n + '개(날짜별 ' + dated + '개, 연간 목표 ' + (n - dated) + '개)를 파일로 저장해요.</p><div class="btns">' +
+    '<button type="button" class="ghost" data-act="export-json">' + ICON_DL + '백업 파일 (.json)</button>' +
+    '<button type="button" class="ghost" data-act="export-csv">' + ICON_DL + '엑셀용 표 (.csv)</button></div></section>' +
+    '<section class="box" aria-label="백업 불러오기"><h2>백업 불러오기</h2><p>다른 기기에서 저장한 백업 파일(.json)을 불러와요. 같은 할 일은 덮어쓰고 새 할 일은 더해요.</p><div class="btns">' +
+    '<label class="ghost" for="import-file">' + ICON_UP + '백업 파일 고르기</label><input type="file" id="import-file" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0"></div></section>' +
+    '</div><div id="io-msg" role="status"></div>' +
+    '<section class="box" aria-label="다른 기기에서 쓰기"><h2>다른 기기에서 열기</h2><p>이 주소를 다른 휴대폰이나 컴퓨터에서 열면 같은 앱을 설치할 수 있어요. 할 일은 기기마다 따로 저장되니 백업 파일로 옮겨 주세요.</p><div class="btns"><button type="button" class="ghost" data-act="copyurl">주소 복사</button><span class="note" style="align-self:center">' + esc(location.origin + location.pathname) + '</span></div></section>' +
+    '</div>';
+}
+
+function saveFile(name, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const ioMsg = (t) => { const el = $('#io-msg'); if (el) el.textContent = t; };
+function exportJson() {
+  saveFile('haru-backup-' + todayKey() + '.json', JSON.stringify({ app: 'haru', version: 1, exported: new Date().toISOString(), tasks }, null, 1), 'application/json');
+  ioMsg('백업 파일을 저장했어요. 다운로드 폴더에서 찾을 수 있어요. (할 일 ' + tasks.length + '개)');
+}
+function exportCsv() {
+  const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+  const rows = tasks.slice().sort((a, b) => a.date.localeCompare(b.date) || sortT(a, b))
+    .map((t) => [t.date.length > 4 ? t.date : t.date + '년 목표', t.title, P[t.prio], t.done ? '완료' : '미완료'].map(q).join(','));
+  saveFile('haru-tasks-' + todayKey() + '.csv', '\ufeff' + ['날짜', '할 일', '우선순위', '완료'].map(q).join(',') + '\r\n' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+  ioMsg('엑셀용 표를 저장했어요. (할 일 ' + tasks.length + '개)');
+}
+async function importFile(f) {
+  try {
+    const d = JSON.parse(await f.text());
+    const list = Array.isArray(d) ? d : d.tasks;
+    if (!Array.isArray(list)) throw new Error('bad');
+    const ok = list.filter((t) => t && typeof t.id === 'string' && typeof t.title === 'string' && typeof t.date === 'string' && /^\d{4}(-\d{2}-\d{2})?$/.test(t.date))
+      .map((t) => ({ id: t.id, date: t.date, title: t.title.slice(0, 200), prio: P[t.prio] ? t.prio : 'mid', done: !!t.done, created: Number(t.created) || Date.now() }));
+    const have = new Map(tasks.map((t) => [t.id, t]));
+    let added = 0;
+    ok.forEach((t) => { if (!have.has(t.id)) added++; have.set(t.id, t); });
+    tasks = [...have.values()]; saveLocal(); render();
+    ioMsg('불러왔어요. 새 할 일 ' + added + '개, 전체 ' + tasks.length + '개');
+  } catch (err) { ioMsg('이 파일은 하루정리 백업 파일이 아니에요.'); }
+}
+async function copyUrl() {
+  const u = location.origin + location.pathname;
+  try { await navigator.clipboard.writeText(u); toastMsg('주소를 복사했어요'); } catch (e) { toastMsg(u); }
+}
+function toastMsg(t) {
+  lastDeleted = null;
+  $('#toast-msg').textContent = t; $('#undo').hidden = true; $('#toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast').hidden = true; $('#undo').hidden = false; }, 3500);
+}
+
 function stats() {
   const t = todayKey(), ws = weekStart(t), we = addDays(ws, 6), mp = t.slice(0, 7);
   const rows = [['오늘', ratio(onDay(t))], ['이번 주', ratio(tasks.filter((x) => x.date >= ws && x.date <= we))], ['이번 달', ratio(tasks.filter((x) => x.date.startsWith(mp)))], ['올해', ratio(tasks.filter((x) => x.date.startsWith(t.slice(0, 5))))]];
@@ -444,14 +575,14 @@ function render() {
   const drafts = {};
   document.querySelectorAll('#view input[id]').forEach((i) => { drafts[i.id] = i.value; });
   const sel = aid ? [a.selectionStart, a.selectionEnd] : null;
-  $('#view').innerHTML = ui.view === 'week' ? weekView() : ui.view === 'month' ? monthView() : ui.view === 'year' ? yearView() : dayView();
+  $('#view').innerHTML = ui.view === 'week' ? weekView() : ui.view === 'month' ? monthView() : ui.view === 'year' ? yearView() : ui.view === 'install' ? installView() : dayView();
   Object.entries(drafts).forEach(([id, v]) => { const el = document.getElementById(id); if (el && !id.startsWith('edit-')) el.value = v; });
   if (aid) { const el = document.getElementById(aid); if (el) { el.focus(); try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
   document.querySelectorAll('nav a').forEach((n) => { if (n.dataset.v === ui.view) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
   stats();
 }
 
-function setView(v) { ui.view = ['day', 'week', 'month', 'year'].includes(v) ? v : 'day'; ui.editing = null; render(); }
+function setView(v) { ui.view = ['day', 'week', 'month', 'year', 'install'].includes(v) ? v : 'day'; ui.editing = null; render(); }
 addEventListener('hashchange', () => setView(location.hash.slice(1)));
 
 $('#view').addEventListener('click', (e) => {
@@ -473,6 +604,15 @@ $('#view').addEventListener('click', (e) => {
   else if (act === 'month') { const d = parse(ui.cur); const n = new Date(d.getFullYear(), d.getMonth() + Number(b.dataset.n), 1); ui.cur = key(n); ui.sel = key(n); render(); }
   else if (act === 'yr') { const d = parse(ui.cur); ui.cur = key(new Date(d.getFullYear() + Number(b.dataset.n), 0, 1)); render(); }
   else if (act === 'openmonth') { ui.cur = b.dataset.k; ui.sel = b.dataset.k; location.hash = 'month'; setView('month'); }
+  else if (act === 'install') {
+    if (!installEvt) return;
+    installEvt.prompt();
+    installEvt.userChoice.then((c) => { const m = $('#install-msg'); if (m) m.textContent = c.outcome === 'accepted' ? '설치하고 있어요. 잠시 뒤 홈 화면을 확인해 주세요.' : '설치를 취소했어요. 언제든 다시 누르면 돼요.'; installEvt = null; if (c.outcome !== 'accepted') render(); });
+  }
+  else if (act === 'recheck') { diag = null; render(); }
+  else if (act === 'export-json') exportJson();
+  else if (act === 'export-csv') exportCsv();
+  else if (act === 'copyurl') copyUrl();
   else if (act === 'today') { ui.cur = todayKey(); ui.sel = ui.cur; render(); }
   else if (act === 'sel') { const d = parse(b.dataset.k); if (d.getMonth() !== parse(ui.cur).getMonth()) ui.cur = b.dataset.k; ui.sel = b.dataset.k; render(); }
   else if (act === 'openday') { e.preventDefault(); ui.cur = b.dataset.k; ui.sel = b.dataset.k; location.hash = 'day'; setView('day'); }
@@ -480,6 +620,12 @@ $('#view').addEventListener('click', (e) => {
     const k = ui.cur;
     [['분기 보고서 초안 제출', 'high'], ['관리비 이체', 'high'], ['팀 회의 자료 정리', 'mid'], ['장보기 — 우유, 달걀, 사과', 'mid'], ['책 20쪽 읽기', 'low']].forEach(([t, p]) => addTask(k, t, p));
   }
+});
+
+$('#view').addEventListener('change', (e) => {
+  if (e.target.id !== 'import-file') return;
+  const f = e.target.files[0]; e.target.value = '';
+  if (f) importFile(f);
 });
 
 $('#view').addEventListener('submit', (e) => {
@@ -507,7 +653,7 @@ const UIK = 'haru.ui.v1';
 try { const u = JSON.parse(localStorage.getItem(UIK) || 'null'); if (u) { ui.prio = u.prio || ui.prio; ui.filter = u.filter || ui.filter; } } catch (e) {}
 const saveUi = () => { try { localStorage.setItem(UIK, JSON.stringify({ prio: ui.prio, filter: ui.filter })); } catch (e) {} };
 addEventListener('click', saveUi);
-ui.view = ['day', 'week', 'month', 'year'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'day';
+ui.view = ['day', 'week', 'month', 'year', 'install'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'day';
 render();
 
 let shownToday = todayKey();
@@ -517,38 +663,6 @@ document.addEventListener('visibilitychange', () => {
   if (t !== shownToday) { if (ui.cur === shownToday) { ui.cur = t; ui.sel = t; } shownToday = t; }
   try { tasks = JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) {}
   if (!ui.editing) render();
-});
-
-const dlg = $('#dlg'), msg = (t) => { $('#dlg-msg').textContent = t; };
-$('#open-backup').addEventListener('click', () => { msg(''); dlg.showModal(); });
-$('#dlg-close').addEventListener('click', () => dlg.close());
-$('#do-export').addEventListener('click', async () => {
-  const data = JSON.stringify({ app: 'haru', version: 1, exported: new Date().toISOString(), tasks }, null, 1);
-  const name = 'haru-backup-' + todayKey() + '.json';
-  const file = new File([data], name, { type: 'application/json' });
-  try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); msg('백업 파일을 보냈어요.'); return; }
-  } catch (e) { if (e.name === 'AbortError') return; }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  msg('백업 파일을 저장했어요. (할 일 ' + tasks.length + '개)');
-});
-$('#do-import').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; e.target.value = '';
-  if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    const list = Array.isArray(d) ? d : d.tasks;
-    if (!Array.isArray(list)) throw new Error('bad');
-    const ok = list.filter((t) => t && typeof t.id === 'string' && typeof t.title === 'string' && typeof t.date === 'string' && /^\d{4}(-\d{2}-\d{2})?$/.test(t.date))
-      .map((t) => ({ id: t.id, date: t.date, title: t.title.slice(0, 200), prio: P[t.prio] ? t.prio : 'mid', done: !!t.done, created: Number(t.created) || Date.now() }));
-    const have = new Map(tasks.map((t) => [t.id, t]));
-    let added = 0;
-    ok.forEach((t) => { if (!have.has(t.id)) added++; have.set(t.id, t); });
-    tasks = [...have.values()]; saveLocal(); render();
-    msg('불러왔어요. 새 할 일 ' + added + '개, 전체 ' + tasks.length + '개');
-  } catch (err) { msg('이 파일은 하루정리 백업 파일이 아니에요.'); }
 });
 
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

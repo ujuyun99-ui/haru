@@ -1,6 +1,6 @@
 // 하루정리 서비스 워커: 앱 파일을 저장해 두고 인터넷 없이도 열리게 합니다.
 // 앱을 고친 뒤에는 VERSION 숫자를 올려야 휴대폰에 새 버전이 받아집니다.
-const VERSION = 'haru-v2';
+const VERSION = 'haru-v3';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
